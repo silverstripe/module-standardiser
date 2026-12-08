@@ -11,8 +11,8 @@ $runOnMinute = predictable_random_int('update-js', 11) * 5;
 // run on the 1st of the month
 $runOnDay = 1;
 
-// Runs every 6 months, one month before a scheduled beta minor release
-$cron = "$runOnMinute $runOnHour $runOnDay 2,8 *";
+// gha-update-js uses the month to pick which branch types to dispatch, so these months must match its action.yml
+$cron = "$runOnMinute $runOnHour $runOnDay 1,6,7,12 *";
 $humanCron = human_cron($cron);
 
 $content = <<<EOT
